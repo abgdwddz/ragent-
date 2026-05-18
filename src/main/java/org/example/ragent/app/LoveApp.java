@@ -1,14 +1,18 @@
 package org.example.ragent.app;
 
-import lombok.extern.slf4j.Slf4j;
+import org.example.ragent.advisor.MyLoggerAdvisor;
+import org.example.ragent.advisor.ReReadingAdvisor;
+import org.example.ragent.chatmemory.FileBasedChatMemory;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.memory.ChatMemory;
-import org.springframework.ai.chat.memory.MessageWindowChatMemory;
 import org.springframework.ai.chat.model.ChatModel;
-import org.springframework.ai.chat.model.ChatResponse;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
+
+import lombok.extern.slf4j.Slf4j;
+
+import java.util.List;
 
 @Component
 @Slf4j
@@ -22,27 +26,34 @@ public class LoveApp {
             "引导用户详述事情经过、对方反应及自身想法，以便给出专属解决方案。";
 
     public LoveApp(@Qualifier("dashScopeChatModel") ChatModel dashscopeChatModel) {
-        ChatMemory chatMemory = MessageWindowChatMemory.builder()
-                .maxMessages(10)
-                .build();
+        String fileDir = System.getProperty("user.dir") + "/chat-memory";
+        ChatMemory chatMemory = new FileBasedChatMemory(fileDir);
         chatClient = ChatClient.builder(dashscopeChatModel)
                 .defaultSystem(SYSTEM_PROMPT)
-                .defaultAdvisors(MessageChatMemoryAdvisor.builder(chatMemory).build())
+                .defaultAdvisors(
+                        MessageChatMemoryAdvisor.builder(chatMemory).build(),
+                        new MyLoggerAdvisor()//,
+                        //new ReReadingAdvisor()
+                )
                 .build();
+    }
+
+    record LoveReport(String title, List<String> suggestions) {
     }
 
     /**
      * AI 多轮对话
      */
-    public String doChat(String message, String chatId) {
-        ChatResponse response = chatClient
+    public LoveReport doChatWithReport(String message, String chatId) {
+        LoveReport loveReport = chatClient
                 .prompt()
+                .system(SYSTEM_PROMPT + "每次对话后都要生成恋爱结果，标题为{用户名}的恋爱报告，内容为建议列表")
                 .user(message)
-                .advisors(spec -> spec.param(ChatMemory.CONVERSATION_ID, chatId))
+                .advisors(spec -> spec.param("chat_memory_conversation_id", chatId)
+                        .param("chat_memory_retrieve_size", 10))
                 .call()
-                .chatResponse();
-        String content = response.getResult().getOutput().getText();
-        log.info("content: {}", content);
-        return content;
+                .entity(LoveReport.class);
+        log.info("loveReport: {}", loveReport);
+        return loveReport;
     }
 }
