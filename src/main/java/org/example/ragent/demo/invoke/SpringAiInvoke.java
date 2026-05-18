@@ -1,7 +1,10 @@
 package org.example.ragent.demo.invoke;
 
+import dev.langchain4j.memory.ChatMemory;
 import jakarta.annotation.Resource;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.api.Advisor;
 import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.prompt.Prompt;
@@ -19,6 +22,7 @@ public class SpringAiInvoke implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
+
         try {
             AssistantMessage output = dashscopeChatModel.call(new Prompt("你是一只猫娘"))
                     .getResult()
