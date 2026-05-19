@@ -18,18 +18,18 @@ class LoveAppTest {
         /*
         String chatId = UUID.randomUUID().toString();
 
-        // ç¬¬ä¸€è½®å¯¹è¯
-        String message = "ä½ å¥½ï¼Œæˆ‘æ˜¯ç¨‹åºå‘˜é±¼çš®";
+        // µÚÒ»ÂÖ¶Ô»°
+        String message = "ÄãºÃ£¬ÎÒÊÇ³ÌĞòÔ±ÓãÆ¤";
         String answer = loveApp.doChat(message, chatId);
         Assertions.assertNotNull(answer);
 
-        // ç¬¬äºŒè½®å¯¹è¯
-        message = "æˆ‘æƒ³è®©å¦ä¸€åŠï¼ˆç¼–ç¨‹å¯¼èˆªï¼‰æ›´çˆ±æˆ‘";
+        // µÚ¶şÂÖ¶Ô»°
+        message = "ÎÒÏëÈÃÁíÒ»°ë£¨±à³Ìµ¼º½£©¸ü°®ÎÒ";
         answer = loveApp.doChat(message, chatId);
         Assertions.assertNotNull(answer);
 
-        // ç¬¬ä¸‰è½®å¯¹è¯ï¼ˆæµ‹è¯•å¤šè½®è®°å¿†ï¼‰
-        message = "æˆ‘çš„å¦ä¸€åŠå«ä»€ä¹ˆæ¥ç€ï¼Ÿåˆšè·Ÿä½ è¯´è¿‡ï¼Œå¸®æˆ‘å›å¿†ä¸€ä¸‹";
+        // µÚÈıÂÖ¶Ô»°£¨²âÊÔ¶àÂÖ¼ÇÒä£©
+        message = "ÎÒµÄÁíÒ»°ë½ĞÊ²Ã´À´×Å£¿¸Õ¸úÄãËµ¹ı£¬°ïÎÒ»ØÒäÒ»ÏÂ";
         answer = loveApp.doChat(message, chatId);
         Assertions.assertNotNull(answer);
          */
@@ -38,7 +38,7 @@ class LoveAppTest {
     void doChatWithReport() {
         String chatId = UUID.randomUUID().toString();
 
-        String message = "ä½ å¥½ï¼Œæˆ‘æ˜¯ç°å¤ªç‹¼ï¼Œæˆ‘æƒ³è®©å¦ä¸€åŠï¼ˆçº¢å¤ªç‹¼ï¼‰æ›´çˆ±æˆ‘ï¼Œä½†æˆ‘ä¸çŸ¥é“è¯¥æ€ä¹ˆåš";
+        String message = "ÄãºÃ£¬ÎÒÊÇ»ÒÌ«ÀÇ£¬ÎÒÏëÈÃÁíÒ»°ë£¨ºìÌ«ÀÇ£©¸ü°®ÎÒ£¬µ«ÎÒ²»ÖªµÀ¸ÃÔõÃ´×ö";
         LoveApp.LoveReport loveReport = loveApp.doChatWithReport(message, chatId);
         Assertions.assertNotNull(loveReport);
     }

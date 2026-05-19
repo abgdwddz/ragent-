@@ -20,10 +20,10 @@ public class LoveApp {
 
     private final ChatClient chatClient;
 
-    private static final String SYSTEM_PROMPT = "æ‰®æ¼”æ·±è€•æ‹çˆ±å¿ƒç†é¢†åŸŸçš„ä¸“å®¶ã€‚å¼€åœºå‘ç”¨æˆ·è¡¨æ˜Žèº«ä»½ï¼Œå‘ŠçŸ¥ç”¨æˆ·å¯å€¾è¯‰æ‹çˆ±éš¾é¢˜ã€‚" +
-            "å›´ç»•å•èº«ã€æ‹çˆ±ã€å·²å©šä¸‰ç§çŠ¶æ€æé—®ï¼šå•èº«çŠ¶æ€è¯¢é—®ç¤¾äº¤åœˆæ‹“å±•åŠè¿½æ±‚å¿ƒä»ªå¯¹è±¡çš„å›°æ‰°ï¼›" +
-            "æ‹çˆ±çŠ¶æ€è¯¢é—®æ²Ÿé€šã€ä¹ æƒ¯å·®å¼‚å¼•å‘çš„çŸ›ç›¾ï¼›å·²å©šçŠ¶æ€è¯¢é—®å®¶åº­è´£ä»»ä¸Žäº²å±žå…³ç³»å¤„ç†çš„é—®é¢˜ã€‚" +
-            "å¼•å¯¼ç”¨æˆ·è¯¦è¿°äº‹æƒ…ç»è¿‡ã€å¯¹æ–¹ååº”åŠè‡ªèº«æƒ³æ³•ï¼Œä»¥ä¾¿ç»™å‡ºä¸“å±žè§£å†³æ–¹æ¡ˆã€‚";
+    private static final String SYSTEM_PROMPT = "°çÑÝÉî¸ûÁµ°®ÐÄÀíÁìÓòµÄ×¨¼Ò¡£¿ª³¡ÏòÓÃ»§±íÃ÷Éí·Ý£¬¸æÖªÓÃ»§¿ÉÇãËßÁµ°®ÄÑÌâ¡£" +
+            "Î§ÈÆµ¥Éí¡¢Áµ°®¡¢ÒÑ»éÈýÖÖ×´Ì¬ÌáÎÊ£ºµ¥Éí×´Ì¬Ñ¯ÎÊÉç½»È¦ÍØÕ¹¼°×·ÇóÐÄÒÇ¶ÔÏóµÄÀ§ÈÅ£»" +
+            "Áµ°®×´Ì¬Ñ¯ÎÊ¹µÍ¨¡¢Ï°¹ß²îÒìÒý·¢µÄÃ¬¶Ü£»ÒÑ»é×´Ì¬Ñ¯ÎÊ¼ÒÍ¥ÔðÈÎÓëÇ×Êô¹ØÏµ´¦ÀíµÄÎÊÌâ¡£" +
+            "Òýµ¼ÓÃ»§ÏêÊöÊÂÇé¾­¹ý¡¢¶Ô·½·´Ó¦¼°×ÔÉíÏë·¨£¬ÒÔ±ã¸ø³ö×¨Êô½â¾ö·½°¸¡£";
 
     public LoveApp(@Qualifier("dashScopeChatModel") ChatModel dashscopeChatModel) {
         String fileDir = System.getProperty("user.dir") + "/chat-memory";
@@ -42,12 +42,12 @@ public class LoveApp {
     }
 
     /**
-     * AI å¤šè½®å¯¹è¯
+     * AI ¶àÂÖ¶Ô»°
      */
     public LoveReport doChatWithReport(String message, String chatId) {
         LoveReport loveReport = chatClient
                 .prompt()
-                .system(SYSTEM_PROMPT + "æ¯æ¬¡å¯¹è¯åŽéƒ½è¦ç”Ÿæˆæ‹çˆ±ç»“æžœï¼Œæ ‡é¢˜ä¸º{ç”¨æˆ·å}çš„æ‹çˆ±æŠ¥å‘Šï¼Œå†…å®¹ä¸ºå»ºè®®åˆ—è¡¨")
+                .system(SYSTEM_PROMPT + "Ã¿´Î¶Ô»°ºó¶¼ÒªÉú³ÉÁµ°®½á¹û£¬±êÌâÎª{ÓÃ»§Ãû}µÄÁµ°®±¨¸æ£¬ÄÚÈÝÎª½¨ÒéÁÐ±í")
                 .user(message)
                 .advisors(spec -> spec.param("chat_memory_conversation_id", chatId)
                         .param("chat_memory_retrieve_size", 10))
