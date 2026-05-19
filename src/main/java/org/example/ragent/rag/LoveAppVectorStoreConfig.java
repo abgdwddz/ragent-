@@ -34,4 +34,15 @@ public class LoveAppVectorStoreConfig {
         simpleVectorStore.add(splitDocuments);
         return simpleVectorStore;
     }
+
+    @Bean
+    public static TokenTextSplitter tokenTextSplitter() {
+        return new TokenTextSplitter(
+            800,   // defaultChunkSize (token数)
+            200,   // minChunkSizeChars (最小字符数)
+            50,    // minChunkLengthToEmbed (嵌入最小长度)
+            5000,  // maxNumChunks (最大分块数)
+            true   // keepSeparator (是否保留分隔符)
+        );
+    }
 }
