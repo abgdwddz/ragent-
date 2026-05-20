@@ -24,25 +24,28 @@ public class LoveAppVectorStoreConfig {
     @Resource
     private TokenTextSplitter tokenTextSplitter;
 
+    @Resource
+    private MyKeywordEnricher myKeywordEnricher;
+
     @Bean
     VectorStore loveAppVectorStore(EmbeddingModel dashscopeEmbeddingModel) {
         SimpleVectorStore simpleVectorStore = SimpleVectorStore.builder(dashscopeEmbeddingModel).build();
-        // �����ĵ�
         List<Document> documentList = loveAppDocumentLoader.loadMarkdowns();
-        // �ı��ָ��ĵ�
-        List<Document> splitDocuments = tokenTextSplitter.split(documentList);
-        simpleVectorStore.add(splitDocuments);
+        //List<Document> splitDocuments = tokenTextSplitter.split(documentList);
+        List<Document> enrichDocuments= myKeywordEnricher.enrichDocuments(documentList);
+        //simpleVectorStore.add(splitDocuments);
+        simpleVectorStore.add(enrichDocuments);
         return simpleVectorStore;
     }
 
     @Bean
     public static TokenTextSplitter tokenTextSplitter() {
         return new TokenTextSplitter(
-            800,   // defaultChunkSize (token��)
-            200,   // minChunkSizeChars (��С�ַ���)
-            50,    // minChunkLengthToEmbed (Ƕ����С����)
-            5000,  // maxNumChunks (���ֿ���)
-            true   // keepSeparator (�Ƿ����ָ���)
+            800,   // defaultChunkSize
+            200,   // minChunkSizeChars
+            50,    // minChunkLengthToEmbed
+            5000,  // maxNumChunks
+            true   // keepSeparator
         );
     }
 }
