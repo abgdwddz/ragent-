@@ -13,7 +13,7 @@ import org.springframework.context.annotation.Configuration;
 import jakarta.annotation.Resource;
 
 /**
- * Áµ°®Ó¦ÓÃÏòÁ¿Êı¾İ¿âÅäÖÃ£¬³õÊ¼»¯²¢´æ´¢ÏòÁ¿Êı¾İ¿â Bean¡£
+ * æ‹çˆ±å¤§å¸ˆå‘é‡æ•°æ®åº“é…ç½®ï¼ˆåˆå§‹åŒ–åŸºäºå†…å­˜çš„å‘é‡æ•°æ®åº“ Beanï¼‰
  */
 @Configuration
 public class LoveAppVectorStoreConfig {
@@ -27,9 +27,9 @@ public class LoveAppVectorStoreConfig {
     @Bean
     VectorStore loveAppVectorStore(EmbeddingModel dashscopeEmbeddingModel) {
         SimpleVectorStore simpleVectorStore = SimpleVectorStore.builder(dashscopeEmbeddingModel).build();
-        // ¼ÓÔØÎÄµµ
+        // ï¿½ï¿½ï¿½ï¿½ï¿½Äµï¿½
         List<Document> documentList = loveAppDocumentLoader.loadMarkdowns();
-        // ÎÄ±¾·Ö¸îÎÄµµ
+        // ï¿½Ä±ï¿½ï¿½Ö¸ï¿½ï¿½Äµï¿½
         List<Document> splitDocuments = tokenTextSplitter.split(documentList);
         simpleVectorStore.add(splitDocuments);
         return simpleVectorStore;
@@ -38,11 +38,11 @@ public class LoveAppVectorStoreConfig {
     @Bean
     public static TokenTextSplitter tokenTextSplitter() {
         return new TokenTextSplitter(
-            800,   // defaultChunkSize (tokenÊı)
-            200,   // minChunkSizeChars (×îĞ¡×Ö·ûÊı)
-            50,    // minChunkLengthToEmbed (Ç¶Èë×îĞ¡³¤¶È)
-            5000,  // maxNumChunks (×î´ó·Ö¿éÊı)
-            true   // keepSeparator (ÊÇ·ñ±£Áô·Ö¸ô·û)
+            800,   // defaultChunkSize (tokenï¿½ï¿½)
+            200,   // minChunkSizeChars (ï¿½ï¿½Ğ¡ï¿½Ö·ï¿½ï¿½ï¿½)
+            50,    // minChunkLengthToEmbed (Ç¶ï¿½ï¿½ï¿½ï¿½Ğ¡ï¿½ï¿½ï¿½ï¿½)
+            5000,  // maxNumChunks (ï¿½ï¿½ï¿½Ö¿ï¿½ï¿½ï¿½)
+            true   // keepSeparator (ï¿½Ç·ï¿½ï¿½ï¿½ï¿½Ö¸ï¿½ï¿½ï¿½)
         );
     }
 }
