@@ -4,6 +4,9 @@ import java.util.List;
 
 import org.example.ragent.advisor.MyLoggerAdvisor;
 import org.example.ragent.chatmemory.FileBasedChatMemory;
+import org.example.ragent.rag.LoveAppRagCustomAdvisorFactory;
+import org.example.ragent.rag.LoveAppVectorStoreConfig;
+import org.example.ragent.rag.QueryRewriter;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvisor;
@@ -63,18 +66,30 @@ public class LoveApp {
     //ai恋爱知识库问答功能
     @Resource
     private VectorStore loveAppVectorStore;
+
+    @Resource
+    private QueryRewriter  queryRewriter;
     
     public String doChatWithRag(String message, String chatId) {
+        //查询重写
+        String rewrittenMessage = queryRewriter.doQueryRewrite(message);
+
         ChatResponse chatResponse = chatClient
                 .prompt()
-                .user(message)
+                //使用改写后的查询
+                .user(rewrittenMessage)
                 .advisors(spec -> spec.param("chat_memory_conversation_id", chatId)
                         .param("chat_memory_retrieve_size", 10))
                 // 开启日志，便于观察效果
                 .advisors(new MyLoggerAdvisor())
                 // 应用 RAG 知识库问答
-                .advisors(QuestionAnswerAdvisor.builder(loveAppVectorStore).build())
+                // .advisors(QuestionAnswerAdvisor.builder(loveAppVectorStore).build())
                 // 应用 RAG 检索增强服务（基于云知识库服务）
+                .advisors(
+                        LoveAppRagCustomAdvisorFactory.createLoveAppRagCustomAdvisor(
+                                loveAppVectorStore, "已婚"
+                        )
+                )
                 .call()
                 .chatResponse();
         String content = chatResponse.getResult().getOutput().getText();
