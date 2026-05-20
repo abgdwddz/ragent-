@@ -1,11 +1,12 @@
 package org.example.ragent.app;
 
-import jakarta.annotation.Resource;
+import java.util.UUID;
+
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
-import java.util.UUID;
+import jakarta.annotation.Resource;
 
 @SpringBootTest
 class LoveAppTest {
