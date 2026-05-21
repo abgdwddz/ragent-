@@ -32,7 +32,7 @@ public class LoveApp {
             "引导用户详述事情经过、对方反应及自身想法，以便给出专属解决方案。";
 
     public LoveApp(@Qualifier("dashScopeChatModel") ChatModel dashscopeChatModel) {
-        String fileDir = System.getProperty("user.dir") + "/chat-memory";
+        String fileDir = System.getProperty("user.dir") + "/tmp/chatmemory";
         ChatMemory chatMemory = new FileBasedChatMemory(fileDir);
         chatClient = ChatClient.builder(dashscopeChatModel)
                 .defaultSystem(SYSTEM_PROMPT)
@@ -87,9 +87,10 @@ public class LoveApp {
                 // 应用 RAG 检索增强服务（基于云知识库服务）
                 .advisors(
                         LoveAppRagCustomAdvisorFactory.createLoveAppRagCustomAdvisor(
-                                loveAppVectorStore, "已婚"
+                                loveAppVectorStore, "单身"
                         )
                 )
+                // 应用自定义的 RAG 推理增强器（带关键词查询扩展 + 推理增强）
                 .call()
                 .chatResponse();
         String content = chatResponse.getResult().getOutput().getText();
