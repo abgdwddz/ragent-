@@ -37,3 +37,6 @@ server:
   port: 8123
   servlet:
     context-path: /api
+# 测试apikey
+search-api:
+  api-key: Uqmu2SEt2rA9f57NoFWF5h5i
