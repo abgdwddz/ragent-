@@ -13,7 +13,9 @@ import org.springframework.ai.chat.client.advisor.vectorstore.QuestionAnswerAdvi
 import org.springframework.ai.chat.memory.ChatMemory;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.chat.model.ChatResponse;
+import org.springframework.ai.tool.ToolCallback;
 import org.springframework.ai.vectorstore.VectorStore;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Component;
 
@@ -91,6 +93,35 @@ public class LoveApp {
                         )
                 )
                 // 应用自定义的 RAG 推理增强器（带关键词查询扩展 + 推理增强）
+                .call()
+                .chatResponse();
+        String content = chatResponse.getResult().getOutput().getText();
+        log.info("content: {}", content);
+        return content;
+    }
+
+    // AI 进阶：工具调用
+
+    @Autowired(required = false)
+    private ToolCallback[] allTools;
+
+    /**
+     * AI 进阶能力：支持调用工具
+     *
+     * @param message
+     * @param chatId
+     * @return
+     */
+    public String doChatWithTools(String message, String chatId) {
+        var prompt = chatClient
+                .prompt()
+                .user(message)
+                .advisors(spec -> spec.param(ChatMemory.CONVERSATION_ID, chatId))
+                .advisors(new MyLoggerAdvisor());
+        if (allTools != null) {
+            prompt = prompt.toolCallbacks(allTools);
+        }
+        ChatResponse chatResponse = prompt
                 .call()
                 .chatResponse();
         String content = chatResponse.getResult().getOutput().getText();
