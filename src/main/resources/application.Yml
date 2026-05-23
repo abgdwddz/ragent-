@@ -24,9 +24,9 @@ spring:
         sse:
           connections:
             server1:
-              url: http://localhost:8127
-    #        stdio:
-#          servers-configuration: mcp-servers.json
+             url: http://localhost:8127
+#            stdio:
+#            servers-configuration: mcp-servers.json
 
     dashscope:
       api-key: ${AI_DASHSCOPE_API_KEY:sk-3ec2cb75e4cd41dcaefd32522a02a2dc}
