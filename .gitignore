@@ -1,6 +1,10 @@
 ###CUSTOM###
 application-local.yml
 application-local.yaml
+.claude/
+tmp/
+node_modules/
+ragent-fronted/dist/
 
 
 HELP.md
