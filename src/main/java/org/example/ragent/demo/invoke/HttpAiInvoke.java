@@ -10,13 +10,13 @@ import java.util.Map;
 public class HttpAiInvoke {
     public static void main(String[] args) {
 
-        String apikey =TestApiKey.API_KEY;
+        String apikey = getApiKey();
 
         String url = "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation";
 
 
         Map<String, String> headers = new HashMap<>();
-        headers.put("Authorization", "Bearer " + TestApiKey.API_KEY);
+        headers.put("Authorization", "Bearer " + apikey);
         headers.put("Content-Type", "application/json");
 
 
@@ -57,6 +57,11 @@ public class HttpAiInvoke {
             System.out.println("请求失败，状态码：" + response.getStatus());
             System.out.println("响应内容：" + response.body());
         }
+    }
+
+    private static String getApiKey() {
+        String key = System.getenv("AI_DASHSCOPE_API_KEY");
+        return key != null ? key : System.getProperty("AI_DASHSCOPE_API_KEY", "your-api-key");
     }
 }
 

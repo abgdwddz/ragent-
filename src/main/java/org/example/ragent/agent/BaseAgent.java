@@ -5,6 +5,7 @@ import lombok.Data;
 import lombok.extern.slf4j.Slf4j;
 import org.example.ragent.agent.model.AgentState;
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.messages.AssistantMessage;
 import org.springframework.ai.chat.messages.Message;
 import org.springframework.ai.chat.messages.UserMessage;
 import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
@@ -133,14 +134,16 @@ public abstract class BaseAgent {
                     String stepResult = step();
                     String result = "Step " + stepNumber + ": " + stepResult;
                     results.add(result);
-                    // 输出当前每一步的结果到 SSE
-                    sseEmitter.send(result);
                 }
                 // 检查是否超出步骤限制
                 if (currentStep >= maxSteps) {
                     state = AgentState.FINISHED;
                     results.add("Terminated: Reached max steps (" + maxSteps + ")");
-                    sseEmitter.send("执行结束：达到最大步骤（" + maxSteps + "）");
+                }
+                // 发送 AI 的最终文本回复（过滤掉工具调用步骤信息）
+                String aiText = getLastAssistantText();
+                if (StrUtil.isNotBlank(aiText)) {
+                    sseEmitter.send(aiText);
                 }
                 // 正常完成
                 sseEmitter.complete();
@@ -188,6 +191,22 @@ public abstract class BaseAgent {
      */
     protected void cleanup() {
         // 子类可以重写此方法来清理资源
+    }
+
+    /**
+     * 从消息列表中获取最后一条 AI 文本回复（不含工具调用）
+     */
+    private String getLastAssistantText() {
+        List<Message> messages = getMessageList();
+        for (int i = messages.size() - 1; i >= 0; i--) {
+            Message msg = messages.get(i);
+            if (msg instanceof AssistantMessage am
+                    && (am.getToolCalls() == null || am.getToolCalls().isEmpty())
+                    && StrUtil.isNotBlank(am.getText())) {
+                return am.getText();
+            }
+        }
+        return null;
     }
 }
 

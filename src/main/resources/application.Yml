@@ -1,5 +1,5 @@
 
-# springdoc-openapi????
+# springdoc-openapi 配置
 springdoc:
   swagger-ui:
     path: /swagger-ui.html
@@ -24,28 +24,29 @@ spring:
         sse:
           connections:
             server1:
-             url: http://localhost:8127
-#            stdio:
-#            servers-configuration: mcp-servers.json
+              url: http://localhost:8127
 
     dashscope:
-      api-key: ${AI_DASHSCOPE_API_KEY:sk-3ec2cb75e4cd41dcaefd32522a02a2dc}
+      api-key: ${AI_DASHSCOPE_API_KEY:your-dashscope-api-key}
       chat:
         options:
           model: qwen-plus
+          max-tokens: 2048
 
   datasource:
-    url: jdbc:postgresql://pgm-uf613314z127la77go.rwlb.rds.aliyuncs.com:5432/yu_ai_agent
-    username: my_user
-    password: Sjx085379
+    url: jdbc:postgresql://your-host:5432/your-database
+    username: your-db-username
+    password: your-db-password
+
 ragent:
   demo:
     spring-ai:
       enabled: true
+
 server:
   port: 8123
   servlet:
     context-path: /api
-# 测试apikey
+
 search-api:
-  api-key: Uqmu2SEt2rA9f57NoFWF5h5i
+  api-key: your-search-api-key

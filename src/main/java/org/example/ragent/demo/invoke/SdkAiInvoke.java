@@ -25,7 +25,7 @@ public class SdkAiInvoke {
                 .build();
         GenerationParam param = GenerationParam.builder()
 
-                .apiKey(TestApiKey.API_KEY)
+                .apiKey(getApiKey())
 
                 .model("qwen-plus")
                 .messages(Arrays.asList(systemMsg, userMsg))
@@ -43,5 +43,10 @@ public class SdkAiInvoke {
             System.err.println("An error occurred while calling the generation service: " + e.getMessage());
         }
         System.exit(0);
+    }
+
+    private static String getApiKey() {
+        String key = System.getenv("AI_DASHSCOPE_API_KEY");
+        return key != null ? key : System.getProperty("AI_DASHSCOPE_API_KEY", "your-api-key");
     }
 }
