@@ -2,6 +2,8 @@ package org.example.ragent.app;
 
 import java.util.List;
 
+import reactor.core.publisher.Flux;
+
 import org.example.ragent.advisor.MyLoggerAdvisor;
 import org.example.ragent.chatmemory.FileBasedChatMemory;
 import org.example.ragent.rag.LoveAppRagCustomAdvisorFactory;
@@ -48,6 +50,34 @@ public class LoveApp {
     }
 
     record LoveReport(String title, List<String> suggestions) {
+    }
+
+    /**
+     * 同步对话
+     */
+    public String doChat(String message, String chatId) {
+        String content = chatClient
+                .prompt()
+                .user(message)
+                .advisors(spec -> spec.param("chat_memory_conversation_id", chatId)
+                        .param("chat_memory_retrieve_size", 10))
+                .call()
+                .content();
+        log.info("content: {}", content);
+        return content;
+    }
+
+    /**
+     * 流式对话
+     */
+    public Flux<String> doChatByStream(String message, String chatId) {
+        return chatClient
+                .prompt()
+                .user(message)
+                .advisors(spec -> spec.param("chat_memory_conversation_id", chatId)
+                        .param("chat_memory_retrieve_size", 10))
+                .stream()
+                .content();
     }
 
     /**
